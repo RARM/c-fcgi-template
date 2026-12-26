@@ -1,12 +1,18 @@
 # ========== Configuration ==========
 # Compiler and flags.
 CC = gcc
-CFLAGS = -Wall -g -std=c11
+CFLAGS = -Wall -std=c99
 LDFLAGS = -lfcgi
+
+# Configuration for Google Unit Test.
+CXX = g++
+CXXFLAGS = -Wall -g -std=c++17 -I$(SRC_DIR)
+GTEST_LIBS = -lgtest -lgtest_main -pthread
 
 # Directories.
 SRC_DIR = src
 BUILD_DIR = build
+TEST_DIR = test
 ASSETS_DIR = assets
 ASSETS_OUT_DIR = $(SRC_DIR)/assets
 TARGET = app
@@ -23,6 +29,13 @@ OBJECTS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SOURCES))
 ASSETS = $(wildcard $(ASSETS_DIR)/*)
 ASSET_HEADERS = $(patsubst $(ASSETS_DIR)/%, $(ASSETS_OUT_DIR)/%.h, $(ASSETS))
 
+# Unit testing.
+TEST_SOURCES = $(wildcard $(TEST_DIR)/*.cpp)
+TEST_BIN = $(BUILD_DIR)/test_runner
+
+# Exclude main.c from library objects used by tests.
+LIB_OBJECTS = $(filter-out $(BUILD_DIR)/main.o, $(OBJECTS))
+
 # ========== Commands ==========
 .PHONY: build assets clean clean-assets
 
@@ -37,7 +50,12 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Run Tests
-# test:
+test: $(TEST_BIN)
+	./$(TEST_BIN)
+
+$(TEST_BIN): $(TEST_SOURCES) $(LIB_OBJECTS)
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(GTEST_LIBS)
 
 # Package Assets
 assets: $(ASSET_HEADERS)

@@ -8,6 +8,7 @@ LDFLAGS = -lfcgi
 SRC_DIR = src
 BUILD_DIR = build
 ASSETS_DIR = assets
+ASSETS_OUT_DIR = $(SRC_DIR)/assets
 TARGET = app
 
 # ========== Folders and Files ==========
@@ -20,12 +21,13 @@ OBJECTS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SOURCES))
 
 # Assets files.
 ASSETS = $(wildcard $(ASSETS_DIR)/*)
+ASSET_HEADERS = $(patsubst $(ASSETS_DIR)/%, $(ASSETS_OUT_DIR)/%.h, $(ASSETS))
 
 # ========== Commands ==========
-.PHONY: build clean
+.PHONY: build assets clean clean-assets
 
 # Compile the app (target).
-build: $(BUILD_DIR)/$(TARGET)
+build: assets $(BUILD_DIR)/$(TARGET)
 
 $(BUILD_DIR)/$(TARGET): $(OBJECTS)
 	$(CC) $(OBJECTS) -o $(BUILD_DIR)/$(TARGET) $(LDFLAGS)
@@ -38,6 +40,15 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 # test:
 
 # Package Assets
+assets: $(ASSET_HEADERS)
+
+$(ASSETS_OUT_DIR)/%.h: $(ASSETS_DIR)/%
+	@mkdir -p $(ASSETS_OUT_DIR)
+	@sym=$$(printf 'asset_%s' "$*" | tr -c '[:alnum:]_' '_'); \
+	xxd -i -n "$$sym" "$<" > "$@"
+
+clean-assets:
+	rm -rf $(ASSETS_OUT_DIR)/*
 
 # Clean up build artifacts.
 clean:

@@ -1,7 +1,7 @@
 # ========== Configuration ==========
 # Compiler and flags.
 CC = gcc
-CFLAGS = -Wall -std=c99
+CFLAGS = -Wall -std=c99 -O2
 LDFLAGS = -lfcgi
 
 # Configuration for Google Unit Test.

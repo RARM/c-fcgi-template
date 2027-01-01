@@ -37,7 +37,7 @@ TEST_BIN = $(BUILD_DIR)/test_runner
 LIB_OBJECTS = $(filter-out $(BUILD_DIR)/main.o, $(OBJECTS))
 
 # ========== Commands ==========
-.PHONY: build assets clean clean-assets
+.PHONY: build test assets clean-assets clean
 
 # Compile the app (target).
 build: assets $(BUILD_DIR)/$(TARGET)

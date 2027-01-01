@@ -121,3 +121,7 @@ Remember, this is a template. It is meant to help you get started with a working
 LLMs are not allowed in any form in this repository. Please do not create issues or pull requests containing AI; use your English even if it is not that good.
 
 Contributions are welcome, but I will work on adding more documentation for that later.
+
+# License
+
+See [LICENSE](./LICENSE).

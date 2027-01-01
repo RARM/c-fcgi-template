@@ -24,7 +24,7 @@ docker compose --profile prod up -d --build
 
 The setup code will make the app available at http://localhost:8080.
 
-> [!WARN]
+> [!WARNING]
 > Production here does not mean publishing it on a server for public access. That may require other checks and compiling your program to your specific needs.
 >
 > This production mode lets you run your C backend with minimal effort, regardless of your development platform.
